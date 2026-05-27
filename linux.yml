@@ -1,0 +1,12 @@
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: |
+    mkdir testfolder
+    touch sample.txt
+    ls
+  displayName: 'Create Folder and File'
