@@ -1,0 +1,25 @@
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: 'azure-connection'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+
+      az group create \
+        --name devops-rg \
+        --location centralindia
+
+      az vm create \
+        --resource-group devops-rg \
+        --name devopsvm \
+        --image Ubuntu2204 \
+        --admin-username azureuser \
+        --generate-ssh-keys
